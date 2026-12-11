@@ -1,4 +1,4 @@
-// AI SDR Kit MCP server. No account needed.
+// LinkedIn MCP + Outbound Skills (the open-source AI SDR kit) MCP server. No account needed.
 //
 // It answers initialize, tools/list and the two free tools (the outbound SOP
 // and the sequence playbook) itself. The list also shows Zevari's tools; calling
@@ -42,7 +42,7 @@ const DIRECTOR = {
 };
 
 const INSTRUCTIONS =
-  "AI SDR Kit by Zevari, the SDR harness for your AI. Your AI is the brain; Zevari teaches it how to run outbound. " +
+  "LinkedIn MCP + Outbound Skills by Zevari, the open-source AI SDR kit for your AI agent. Your AI is the brain; Zevari teaches it how to run outbound. " +
   "Free without an account: `get_outbound_sop` (the operating procedure) and `get_sequence_playbook` (lead routing and every sequence). " +
   "The other tools (the AI Sales Director, automations, LinkedIn and email sending) need a Zevari account: add https://mcp.zevari.ai/mcp as a connector and sign in.";
 
@@ -95,7 +95,7 @@ async function answer(call: Rpc): Promise<object | null> {
       return rpcResult(call.id, {
         protocolVersion: PROTOCOLS.includes(asked) ? asked : PROTOCOLS[0],
         capabilities: { tools: {} },
-        serverInfo: { name: "ai-sdr-kit", title: "AI SDR Kit by Zevari", version: VERSION },
+        serverInfo: { name: "ai-sdr-kit", title: "LinkedIn MCP + Outbound Skills by Zevari", version: VERSION },
         instructions: INSTRUCTIONS,
       });
     }
